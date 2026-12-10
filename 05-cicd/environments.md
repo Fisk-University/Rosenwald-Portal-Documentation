@@ -118,6 +118,8 @@ Each environment requires specific configurations that are NOT promoted with cod
 
 ## 3. Database Clone Strategy
 
+> **Updated Dec 2026:** the all-or-nothing clone script below has been replaced by a choosable copy that rewrites stage-only values and can be rehearsed first. See `deploy-rollback-and-stage-copy-sop.md` (CICD-005). Sections 3.2 and 3.3 describe the old script and are kept for history.
+
 ### 3.1 Clone Restrictions
 
 Database cloning is intentionally restricted to prevent data contamination and maintain environment integrity. Production data must never flow backward into lower environments, and test data must never pollute production. These restrictions are enforced at the script level with hard blocks.
@@ -308,14 +310,14 @@ Each environment has automated health checks to verify deployment success and on
 
 ### 6.2 Rollback Triggers
 
-Automatic rollback occurs if post-deployment validations fail. The system restores the previous version from backup without manual intervention.
+Each deploy backs up the current theme or module folder first. If a post-deployment validation fails, the deploy puts that folder back and the run fails.
 
 **Rollback Conditions:**
-- HTTP 500 errors detected
-- Database connection failure
-- Critical PHP errors in logs
-- Missing required modules
-- S3 access denied
+- Required files missing (`module.ini` or `theme.ini`, templates)
+- Omeka's version update step fails (modules)
+- Fatal errors in Apache's error log
+
+To roll back a release by hand, re-run the previous tag's deploy. See `deploy-rollback-and-stage-copy-sop.md` (CICD-005).
 
 ---
 
@@ -353,6 +355,7 @@ Access to each environment is role-based with increasing restrictions as you mov
 - `deployment-checklist.md` - Pre-deployment validation steps
 - `backup-restore.md` - Backup and recovery procedures
 - `architecture.md` - System architecture diagrams
+- `deploy-rollback-and-stage-copy-sop.md` - Deploy, rollback and stage to production copy (CICD-005)
 
 ---
 
@@ -362,6 +365,7 @@ Access to each environment is role-based with increasing restrictions as you mov
 |---------|------|--------|-------------|
 | 1.0 | Nov 6 2025 | Sai Kiran Boppana | Initial environment documentation |
 | 1.1 | Feb 2 2026 | Sai Kiran Boppana | Reflect Docs Post Test Decomission|
+| 1.2 | Dec 10 2026 | LaTaevia Berry | Point to CICD-005 for the new copy process; correct rollback triggers |
 
 ---
 
