@@ -6,7 +6,7 @@ This document describes a file naming convention for digitized archival collecti
 
 ## Scope
 
-This covers the format of a file name, the rules for each part, the reasoning behind them, and a pattern (regular expression) for checking names. It does not cover file formats, image capture standards or metadata.
+This covers the format of a file name, guidelines for each part, the reasoning behind them, and a pattern (regular expression) for checking names. It does not cover file formats, image capture standards or metadata.
 
 ## Status
 
@@ -32,7 +32,7 @@ institution_collection_subcollection_section_box_item
 fisk_rf_ff_fgr_388_00001
 ```
 
-| Position | Part | In the example | Meaning | Allowed values |
+| Position | Part | In the example | Meaning | What we use |
 |---|---|---|---|---|
 | 1 | Institution | `fisk` | Fisk University | lowercase letters; never `xyz` |
 | 2 | Collection | `rf` | Julius Rosenwald Fund Archives | lowercase letters; never `xyz` |
@@ -45,35 +45,37 @@ Read aloud, the example is: Fisk University, Julius Rosenwald Fund Archives, Fel
 
 ---
 
-## 2. The Rules
+## 2. Guidelines
+
+These are the guidelines we follow at Fisk. They're numbered so they're easy to discuss and refer to, and we expect them to evolve as other institutions try them and share what works.
 
 ### Structure
 
-1. Every file name has exactly six parts separated by five underscores. All six are required.
-2. Underscores are the only separator. No hyphens, spaces or other punctuation anywhere in the name.
-3. The name ends right after the five-digit item number. Nothing follows it.
+1. We give every file name six parts, separated by five underscores, and keep all six even when a level doesn't apply (see guideline 7).
+2. We use underscores as the only separator, with no hyphens, spaces or other punctuation in the name.
+3. We end the name right after the five-digit item number.
 
 ### Letter codes (parts 1 to 4)
 
-4. Institution, collection, sub-collection and section use lowercase letters `a` to `z` only. No capital letters, digits or accented characters.
-5. Institution is the institution's own code, and is always a real code.
-6. Collection is always required and is always a real code. Each institution assigns and manages its own collection codes, which must be unique within that institution.
-7. Sub-collection and section use `xyz` when they don't apply.
-8. `xyz` is reserved. No institution may assign it as a real code at any level.
+4. We write institution, collection, sub-collection and section codes in lowercase letters `a` to `z`, without capital letters, digits or accented characters.
+5. The institution part is the institution's own code.
+6. Every name includes a real collection code. Each institution assigns and manages its own collection codes, and we suggest keeping them unique within the institution.
+7. When there's no sub-collection or section, we use `xyz` in that position.
+8. We treat `xyz` as reserved, so it's never used as a real code at any level.
 
 ### Numbers (parts 5 and 6)
 
-9. Box is one or more digits `0` to `9`, with no zero-padding: `3`, `28`, `388`, not `003` or `0388`.
+9. We write box numbers as plain digits `0` to `9`, without zero-padding: `3`, `28`, `388`, not `003` or `0388`.
 10. Box numbers are unique within their collection. Box 12 can exist in two different collections, or at two institutions.
-11. Box numbers are permanent. Once a file is named, its box is never renumbered, split or merged.
-12. Each box holds items from exactly one sub-collection and one section.
-13. Item is exactly five digits, zero-padded: `00001`, `00347`, `12057`.
+11. We treat box numbers as permanent. Once a file is named, we don't renumber, split or merge its box.
+12. Each box holds items from one sub-collection and one section.
+13. We write item numbers as exactly five digits, zero-padded: `00001`, `00347`, `12057`.
 14. Item numbers are unique within a box.
 
 ### Arrangement
 
-15. There is no folder level. This is intentional: many collections arrived as unfoldered, mixed materials.
-16. If an archivist rearranges a collection after it is digitized, the digital files are renamed to match. This should be very rare, because a collection's arrangement is approved before digitization begins.
+15. There's no folder level. We chose this on purpose, because many collections arrived as unfoldered, mixed materials.
+16. If an archivist rearranges a collection after it's digitized, we rename the digital files to match. We expect this to be rare, because a collection's arrangement is approved before digitization begins.
 
 ---
 
@@ -140,7 +142,7 @@ Every name keeps the same six positions, and `xyz` marks "this level doesn't app
 ### Underscores, lowercase letters and plain digits
 
 - **Underscores** keep each part machine-readable, and they avoid conflicts with how tools such as Omeka's ZipImport module parse characters in file names.
-- **Lowercase letters only** means `Fisk` and `fisk` can never be two different codes.
+- **Lowercase letters only** means `Fisk` and `fisk` can't become two different codes.
 - **Plain ASCII letters and digits** behave the same in every operating system, programming language and storage service.
 
 ### A fixed five-digit item number
@@ -176,7 +178,7 @@ These are the codes used in the Fisk collection. Other institutions create their
 
 ### The validation pattern
 
-This regular expression accepts a name only if it follows the format rules:
+This regular expression accepts a name only if it follows the format described above:
 
 ```text
 ^(?!xyz_)[a-z]+_(?!xyz_)[a-z]+_[a-z]+_[a-z]+_[1-9][0-9]*_[0-9]{5}(?![\s\S])
@@ -217,13 +219,13 @@ This regular expression accepts a name only if it follows the format rules:
 
 ### What the pattern can't check
 
-A pattern looks at one name at a time. These rules need a check against your catalog or list of codes:
+A pattern looks at one name at a time. These guidelines need a check against your catalog or list of codes:
 
-- Collection codes are unique within an institution (rule 6).
-- Box numbers are unique within a collection and never change (rules 10 and 11).
-- Each box holds one sub-collection and one section (rule 12).
-- Item numbers are unique within a box (rule 14).
-- A code is a real, assigned code (rules 5 and 8). The pattern only blocks `xyz`.
+- Collection codes are unique within an institution (guideline 6).
+- Box numbers are unique within a collection and never change (guidelines 10 and 11).
+- Each box holds one sub-collection and one section (guideline 12).
+- Item numbers are unique within a box (guideline 14).
+- A code is a real, assigned code (guidelines 5 and 8). The pattern only blocks `xyz`.
 
 In short: **the pattern checks the format; the catalog checks uniqueness.**
 
@@ -252,8 +254,8 @@ The demo uses a sample catalog. Its institutions and collections are real, but m
 
 1. **Archival terms.** Should "sub-collection" and "section" use the DACS terms, such as series and subseries, or other names?
 2. **Containers that aren't boxes.** How should oversize items, map drawers, flat files, audiovisual media and bound volumes be numbered?
-3. **Items with more than one file.** How should a multi-page item, the front and back of a card, or a master file and its access copies be named? Should a suffix be allowed after the item number, and in what format? A suffix would change rule 3.
-4. **File extensions.** Does the convention apply to the name without its extension? Must extensions be lowercase, and which formats are allowed? The pattern above currently rejects any extension.
+3. **Items with more than one file.** How should a multi-page item, the front and back of a card, or a master file and its access copies be named? Should a suffix be allowed after the item number, and in what format? A suffix would change guideline 3.
+4. **File extensions.** Does the convention apply to the name without its extension? Should extensions be lowercase, and which formats should be used? The pattern above currently rejects any extension.
 5. **Order of levels.** Can a section exist without a sub-collection, as in `fisk_rf_xyz_fgr_388_00001`? If not, this stricter pattern rejects that case and still allows `sf_xyz` and `xyz_xyz`:
 
    ```text
