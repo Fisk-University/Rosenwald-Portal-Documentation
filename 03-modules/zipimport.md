@@ -211,6 +211,8 @@ The CSV file is the brain of your import - it tells Omeka what metadata to assoc
 
 File naming seems trivial but causes many import failures. Omeka and web servers have restrictions on what characters can appear in filenames. Following these conventions prevents mysterious failures during import.
 
+> **Note**: For naming digitized archival files so each name also gives the item's physical location, see the proposed [File Naming Convention](../07-replication-blueprint/file-naming-convention.md). It uses underscores only, with no hyphens.
+
 **Safe naming conventions:**
 - Use only letters, numbers, hyphens, and underscores
 - No spaces (use hyphens or underscores instead)

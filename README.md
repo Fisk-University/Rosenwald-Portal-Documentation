@@ -89,6 +89,7 @@ This documentation represents the **technical backbone of that blueprint**, ensu
 | `overview.md` | Replication overview for other HBCUs |
 | `cost-model.md` | Estimated infrastructure costs and funding tiers |
 | `security-practices.md` | Security baseline and IAM best practices |
+| `file-naming-convention.md` | Proposed file naming convention for digitized archival collections |
 
 
 ## Contribution Guidelines
@@ -144,7 +145,8 @@ This documentation represents the **technical backbone of that blueprint**, ensu
 |------|--------|----------|
 | 1 | Start here | `07-replication-blueprint/overview.md` |
 | 2 | Budget planning | `07-replication-blueprint/cost-model.md` |
-| 3 | Follow SOPs in sequence | Start with infrastructure setup |
+| 3 | Name your digitized files | `07-replication-blueprint/file-naming-convention.md` |
+| 4 | Follow SOPs in sequence | Start with infrastructure setup |
 
 ### For Daily Operations
 | Task | Document |
